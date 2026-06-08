@@ -69,7 +69,7 @@ function CreateCategory({
           ),
         );
       } else {
-        setCategories((prev) => [data.category, ...prev]);
+        setCategories((prev) => [data.data, ...prev]);
       }
 
       // reset form

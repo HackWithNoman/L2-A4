@@ -20,7 +20,7 @@ const updateCategory = async (id: string, data: any) => {
     data,
   });
 
-  return { category };
+  return category;
 };
 
 const deleteCategory = async (id: string) => {
@@ -28,7 +28,7 @@ const deleteCategory = async (id: string) => {
     where: { id },
   });
 
-  return { category };
+  return category;
 };
 
 const getAllUsers = async () => {

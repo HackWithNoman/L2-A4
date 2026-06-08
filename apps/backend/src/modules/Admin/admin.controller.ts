@@ -38,10 +38,13 @@ const updateCategory = async (
     const { id } = req.params;
     const data = req.body;
 
-    const result = await adminService.updateCategory(id, data);
-    res
-      .status(200)
-      .json({ message: "Category updated successfully", ...result });
+    const category = await adminService.updateCategory(id, data);
+
+    return res.status(201).json({
+      success: true,
+      message: "Category updated successfully",
+      data: category,
+    });
   } catch (err) {
     next(err);
   }
@@ -55,11 +58,13 @@ const deleteCategory = async (
   try {
     const { id } = req.params;
 
-    const result = await adminService.deleteCategory(id);
+    const category = await adminService.deleteCategory(id);
 
-    res
-      .status(200)
-      .json({ message: "Category deleted successfully", ...result });
+    return res.status(201).json({
+      success: true,
+      message: "Category deleted successfully",
+      data: category,
+    });
   } catch (err) {
     next(err);
   }

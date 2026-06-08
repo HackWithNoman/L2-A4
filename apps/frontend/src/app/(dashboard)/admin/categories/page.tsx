@@ -2,18 +2,12 @@
 
 import { useEffect, useState } from "react";
 import CreateCategory from "./CreateCategory";
+import { categorieService } from "@/services/categories.service";
 
 export type Category = {
   id: number;
   name: string;
   description: string;
-};
-
-type Props = {
-  categories: Category[];
-  setCategories: React.Dispatch<React.SetStateAction<Category[]>>;
-  editingCategory: Category | null;
-  setEditingCategory: React.Dispatch<React.SetStateAction<Category | null>>;
 };
 
 export default function page() {
@@ -23,17 +17,9 @@ export default function page() {
   useEffect(() => {
     async function fetchCategories() {
       try {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API_URL}/categories`,
-          {
-            method: "GET",
-            headers: {
-              "Content-Type": "application/json",
-            },
-          },
-        );
-        const data = await response.json();
-        setCategories(data.categories);
+        const res = await categorieService.getCategories();
+
+        setCategories(res.categories);
       } catch (error) {
         console.error("Error fetching categories:", error);
       }
@@ -44,18 +30,9 @@ export default function page() {
 
   const handleDelete = async (categoryId: number) => {
     try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/admin/categories/${categoryId}`,
-        {
-          method: "DELETE",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "include",
-        },
-      );
+      const res = await categorieService.deleteCategory(categoryId);
 
-      if (!response.ok) {
+      if (!res.ok) {
         throw new Error("Failed to delete category");
       }
 
